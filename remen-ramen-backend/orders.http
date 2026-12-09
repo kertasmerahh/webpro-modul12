@@ -1,0 +1,83 @@
+@baseUrl = http://localhost:3001
+@token = PASTE_ACCESS_TOKEN_DARI_LOGIN_DI_SINI
+
+### =========================================================================
+### 1. AUTH: Register akun staf baru (Password otomatis di-hash bcrypt)
+### =========================================================================
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "name": "Kasir 01",
+  "email": "kasir01@remenramen.id",
+  "password": "password123"
+}
+
+### =========================================================================
+### 2. AUTH: Login -> dapat accessToken (Rate limit: max 5x / menit -> 429)
+### =========================================================================
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "kasir01@remenramen.id",
+  "password": "password123"
+}
+
+### =========================================================================
+### 3. BUKTI 401: Akses endpoint privat TANPA token -> 401 Unauthorized
+### =========================================================================
+GET {{baseUrl}}/orders
+
+### =========================================================================
+### 4. BUKTI 401: Akses endpoint privat dengan token TIDAK VALID -> 401
+### =========================================================================
+GET {{baseUrl}}/orders
+Authorization: Bearer token-palsu-tidak-valid
+
+### =========================================================================
+### 5. Endpoint privat: Cek profil user aktif (dengan Bearer token)
+### =========================================================================
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+### =========================================================================
+### 6. Endpoint privat: GET semua order (dengan Bearer token)
+### =========================================================================
+GET {{baseUrl}}/orders
+Authorization: Bearer {{token}}
+
+### =========================================================================
+### 7. Endpoint publik: POST buat order baru dari pelanggan (201 Created)
+### =========================================================================
+POST {{baseUrl}}/orders
+Content-Type: application/json
+
+{
+  "customerName": "Rian Hidayat",
+  "menuName": "Shoyu Ramen",
+  "quantity": 2,
+  "totalPrice": 30000,
+  "isTakeaway": false,
+  "status": "pending",
+  "tableNumber": "Meja 03",
+  "spiceLevel": "Level 2",
+  "paymentMethod": "QRIS Lunas"
+}
+
+### =========================================================================
+### 8. Endpoint privat: PATCH ubah status order (dengan Bearer token)
+### =========================================================================
+PATCH {{baseUrl}}/orders/1
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "status": "cooking"
+}
+
+### =========================================================================
+### 9. Endpoint privat: DELETE hapus order (dengan Bearer token)
+### =========================================================================
+DELETE {{baseUrl}}/orders/1
+Authorization: Bearer {{token}}
