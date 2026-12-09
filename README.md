@@ -1,4 +1,4 @@
-# Remen Ramen — Katalog Menu, Pemesanan Meja & Kitchen Hub
+<img width="388" height="817" alt="image" src="https://github.com/user-attachments/assets/e1379d90-e8e4-4b97-b31b-70e027367e15" /># Remen Ramen — Katalog Menu, Pemesanan Meja & Kitchen Hub
 
 Aplikasi web fullstack untuk kedai **Remen Ramen (Sragen, Jawa Tengah)** yang dibangun menggunakan **React + Vite + Bootstrap 5** pada sisi frontend dan **NestJS + Prisma** pada sisi backend.
 
@@ -118,12 +118,18 @@ Audit dijalankan terhadap hasil build produksi (`npm run build` + `vite preview`
 
 ---
 
-## 5. Screenshot Dokumentasi (`docs/screenshots/`)
+## 5. Screenshot Dokumentasi
 
 Simpan lampiran screenshot hasil pengujian dan tampilan aplikasi pada folder `docs/screenshots/`:
+- hasil unit test
+  <img width="940" height="556" alt="image" src="https://github.com/user-attachments/assets/ef9b76be-7f32-4b6c-adb2-9a009069f75e" />
+- skor performa sebelum
+  <img width="341" height="514" alt="image" src="https://github.com/user-attachments/assets/217f5e89-6c81-4a25-8e38-36e28f3da4e2" />
+- skor performa sesudah
+<img width="358" height="513" alt="image" src="https://github.com/user-attachments/assets/fa7f13f8-bbdf-44c7-ae01-36f06a5f030a" />
+- tampilan desktop
+<img width="478" height="289" alt="image" src="https://github.com/user-attachments/assets/2528bb71-df81-4fb4-8f3b-10683ec61f7c" />
+- tampilan mobile
+  <img width="388" height="817" alt="image" src="https://github.com/user-attachments/assets/77f035e6-b418-4e4d-a2d9-99329aa4be7f" />
 
-- `docs/screenshots/hasil-unit-test.png` — Screenshot terminal hasil eksekusi `npm test` (12/12 passed).
-- `docs/screenshots/lighthouse-sebelum.png` — Screenshot hasil audit Chrome DevTools Lighthouse sebelum optimisasi.
-- `docs/screenshots/lighthouse-sesudah.png` — Screenshot hasil audit Chrome DevTools Lighthouse sesudah optimisasi.
-- `docs/screenshots/tampilan-desktop.png` — Screenshot tampilan aplikasi pada viewport Desktop.
-- `docs/screenshots/tampilan-mobile.png` — Screenshot tampilan aplikasi pada viewport Mobile.
+  
